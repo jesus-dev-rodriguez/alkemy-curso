@@ -9,11 +9,12 @@ export function calcularTotal(items: ItemCarrito[]): number {
 
   for (const item of items) {
     if (item.cantidad < 0) {
-      throw new Error('Cantidad inválida');
+      throw new Error("Cantidad inválida");
     }
 
     total += item.precio * item.cantidad * (1 - (item.descuento ?? 0));
   }
 
-  return Math.round((total + Number.EPSILON) * 100) / 100;
+  const ajuste = Math.sign(total) * Number.EPSILON;
+  return Math.round((total + ajuste) * 100) / 100;
 }
