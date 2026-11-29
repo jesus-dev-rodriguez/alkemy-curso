@@ -1,20 +1,19 @@
-export interface ItemCarrito {
+interface ItemCarrito {
   precio: number;
   cantidad: number;
   descuento?: number;
 }
 
 export function calcularTotal(items: ItemCarrito[]): number {
-  let total = 0;
-
-  for (const item of items) {
-    if (item.cantidad < 0) {
-      throw new Error("Cantidad inválida");
-    }
-
-    total += item.precio * item.cantidad * (1 - (item.descuento ?? 0));
+  if (items.some((item) => item.cantidad < 0)) {
+    throw new Error("Cantidad inválida");
   }
 
-  const ajuste = Math.sign(total) * Number.EPSILON;
-  return Math.round((total + ajuste) * 100) / 100;
+  const total = items.reduce(
+    (suma, item) =>
+      suma + item.precio * item.cantidad * (1 - (item.descuento ?? 0)),
+    0,
+  );
+
+  return Math.round((total + Number.EPSILON) * 100) / 100;
 }

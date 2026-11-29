@@ -6,13 +6,13 @@ describe("calcularTotal", () => {
     expect(calcularTotal([])).toBe(0);
   });
 
-  it("aplica el descuento al precio según la cantidad", () => {
+  it("aplica el descuento y redondea el total a dos decimales", () => {
     expect(
-      calcularTotal([{ precio: 19.99, cantidad: 2, descuento: 0.1 }]),
-    ).toBe(35.98);
+      calcularTotal([{ precio: 19.99, cantidad: 2, descuento: 0.15 }]),
+    ).toBe(33.98);
   });
 
-  it("lanza un error si la cantidad es negativa", () => {
+  it("lanza un error si alguna cantidad es negativa", () => {
     expect(() => calcularTotal([{ precio: 10, cantidad: -1 }])).toThrow(
       new Error("Cantidad inválida"),
     );
