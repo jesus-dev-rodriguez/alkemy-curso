@@ -1,0 +1,11 @@
+# Bitácora de Análisis · Módulo 3 Laboratorio
+
+## Lo que encontramos
+
+| Dónde | Qué mirar | Hallazgo | Veredicto |
+| :--- | :--- | :--- | :--- |
+| **Componente** | Tipos, estado, efectos, listas, accesibilidad | • **Tipos:** Uso generalizado de `any` en props y estado, violando TypeScript estricto (`AGENTS.md`).<br>• **Estado:** Carrito manejado con `useState` local en lugar de Redux Toolkit (`slice carrito`).<br>• **Efectos:** `useEffect` con array vacío `[]` omitiendo la dependencia `cooperativaId`; sin manejo de loading/error ni cleanup.<br>• **Listas:** Uso de índice `key={i}` en lugar de un identificador único del producto.<br>• **Accesibilidad:** Elementos `<div onClick>` no semánticos y sin soporte de teclado para agregar al carrito; `<img>` sin atributo `alt`.<br>• **Estilos/Deps:** Importación global de CSS sin módulos y uso de `axios` no acordado con el equipo. | **Ajustar** |
+| **Endpoint** | Validación, capas, códigos HTTP | • **Validación:** No se validan los query params `coop` ni `pagina` antes de procesar la petición (`AGENTS.md`).<br>• **Capas:** Consulta directa a la base de datos dentro del controlador/ruta sin capa de servicio intermediaria.<br>• **Códigos HTTP & Seguridad:** Retorna `404` cuando no hay productos (debería retornar `200` con `[]`). En errores 500 se expone `error.stack` al cliente, comprometiendo la seguridad. | **Ajustar** |
+| **SQL** | Consultas parametrizadas | • **Inyección SQL crítica:** La consulta se arma interpolando variables en un template string (`WHERE cooperativa_id = ${coop} ... OFFSET ${(pagina - 1) * 20}`). No utiliza consultas parametrizadas (`$1`, `$2`). | **Descartar** |
+| **Tests** | ¿Prueban la regla o el código? | • **Prueban el código/implementación:** `Catalogo.test.tsx` solo valida el renderizado inicial mockeando axios; no prueba interacción de agregar al carrito ni manejo de errores.<br>• `productos.test.ts` prueba si `db.query` fue llamado (`toHaveBeenCalled`) en vez de validar reglas de negocio, parámetros inválidos o códigos de error esperados. | **Ajustar** |
+| **Docs** | README y comentarios al día | • El `README.md` solo contiene las instrucciones de la clase; no describe cómo configurar PostgreSQL, variables de entorno, dependencias ni cómo ejecutar la API y el frontend.<br>• Falta documentación JSDoc y comentarios en rutas y componentes. | **Ajustar** |
