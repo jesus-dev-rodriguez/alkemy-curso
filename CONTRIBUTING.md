@@ -21,17 +21,17 @@ La rama principal es `main`. Representa la versión estable y consolidada del pr
 Para el desarrollo de las actividades se utiliza la siguiente convención:
 
 ```bash
-modulo-<n>-tarea-<aplica|lab>
+modulo-<n>-tarea-<aplica|laboratorio>
 ```
 
 - `<n>`: Número del módulo actual (ej. `1`, `2`, etc.).
-- `<aplica|lab>`: Tipo de tarea:
+- `<aplica|laboratorio>`: Tipo de tarea:
   - `aplica`: Tarea de aplicación práctica.
-  - `lab`: Laboratorio.
+  - `laboratorio`: Laboratorio.
 
 **Ejemplos:**
 - `modulo-1-tarea-aplica`
-- `modulo-1-tarea-lab`
+- `modulo-1-tarea-laboratorio`
 
 ---
 
